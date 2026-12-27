@@ -1,5 +1,6 @@
 
-name: Build APK Bejo Hydroponic
+
+name: Build APK Bejo Hydroponic HPP
 
 on:
   workflow_dispatch:
@@ -13,26 +14,25 @@ jobs:
 
     steps:
       - name: Ambil project
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
       - name: Siapkan Java
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: 17
 
       - name: Siapkan Android SDK
-        run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+        uses: android-actions/setup-android@v3
+
+      - name: Beri izin Gradle
+        run: chmod +x gradlew
 
       - name: Build APK
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
+        run: ./gradlew assembleDebug
 
       - name: Simpan APK
         uses: actions/upload-artifact@v4
         with:
-          name: Bejo-Hydroponic-APK
+          name: BejoHydroponicHPP
           path: app/build/outputs/apk/debug/*.apk
