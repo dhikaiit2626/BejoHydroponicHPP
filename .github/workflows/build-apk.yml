@@ -18,10 +18,10 @@ jobs:
           java-version: 17
       - name: Siapkan Android SDK
         uses: android-actions/setup-android@v3
+      - name: Terima Lisensi Android SDK
+        run: yes | sdkmanager --licenses
       - name: Perbarui Android SDK
-        run: |
-          sdkmanager --update
-          yes | sdkmanager --licenses
+        run: sdkmanager --update
       - name: Beri izin Gradle
         run: chmod +x gradlew
       - name: Build APK
