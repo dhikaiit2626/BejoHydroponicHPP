@@ -20,8 +20,8 @@ jobs:
         uses: android-actions/setup-android@v3
       - name: Perbarui Android SDK
         run: |
-          yes | sdkmanager --licenses
           sdkmanager --update
+          yes | sdkmanager --licenses
       - name: Beri izin Gradle
         run: chmod +x gradlew
       - name: Build APK
