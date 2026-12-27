@@ -1,37 +1,30 @@
 
 name: Build APK Bejo Hydroponic HPP
-
 on:
   workflow_dispatch:
   push:
     branches:
       - main
-
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Ambil project
         uses: actions/checkout@v4
-
       - name: Siapkan Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-
       - name: Siapkan Android SDK
         uses: android-actions/setup-android@v3
-
       - name: Beri izin Gradle
         run: chmod +x gradlew
-
       - name: Build APK
         run: ./gradlew assembleDebug
-
       - name: Simpan APK
         uses: actions/upload-artifact@v4
         with:
           name: BejoHydroponicHPP
           path: app/build/outputs/apk/debug/*.apk
+
