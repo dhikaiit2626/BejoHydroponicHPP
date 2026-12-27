@@ -18,6 +18,10 @@ jobs:
           java-version: 17
       - name: Siapkan Android SDK
         uses: android-actions/setup-android@v3
+      - name: Perbarui Android SDK
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager --update
       - name: Beri izin Gradle
         run: chmod +x gradlew
       - name: Build APK
@@ -27,4 +31,3 @@ jobs:
         with:
           name: BejoHydroponicHPP
           path: app/build/outputs/apk/debug/*.apk
-
