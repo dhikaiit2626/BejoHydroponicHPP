@@ -20,6 +20,8 @@ jobs:
         uses: android-actions/setup-android@v3
       - name: Terima Lisensi Android SDK
         run: yes | sdkmanager --licenses
+      - name: Terima Lisensi Android SDK
+        run: yes | sdkmanager --licenses
       - name: Perbarui Android SDK
         run: sdkmanager --update
       - name: Beri izin Gradle
